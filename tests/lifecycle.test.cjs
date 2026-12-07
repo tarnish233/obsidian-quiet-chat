@@ -108,6 +108,14 @@ test('hiding the ribbon releases its reserved macOS frame width',()=>{
  assert.ok(!base.nodes.some(n=>n.type==='decl'&&n.prop==='--ribbon-width'));
 });
 
+test('Live Preview callout hover outlines match the callout radius',()=>{
+ const postcss=require('postcss'),root=postcss.parse(fs.readFileSync('styles.css','utf8'));
+ const selector='body.quiet-chat .markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:hover';
+ const rule=root.nodes.find(r=>r.type==='rule'&&r.selectors.includes(selector));
+ assert.ok(rule,selector);
+ assert.equal(rule.nodes.find(n=>n.prop==='border-radius')?.value,'var(--callout-radius)');
+});
+
 test('rounded panes keep equal side and bottom insets when sidebars collapse',()=>{
  const postcss=require('postcss'),root=postcss.parse(fs.readFileSync('styles.css','utf8'));
  let gap,pane,handle,print;

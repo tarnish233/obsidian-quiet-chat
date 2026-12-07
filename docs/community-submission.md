@@ -2,7 +2,7 @@
 
 **当前状态：插件条目已通过审核。** 已确认 1.3.4 的 Review 为 **Satisfactory**，条目已开放 **Add to Obsidian**；新版本仍需重新扫描。本说明保留提交流程、已确认的审核结果和后续维护步骤。
 
-当前 GitHub 发布版本：**1.3.6**。1.3.4 是此前已确认通过审核的版本，新版本的审核状态以社区目录为准。这是桌面外观插件，不提供聊天或 AI 服务。
+当前 GitHub 发布版本：**1.3.7**。1.3.4 是此前已确认通过审核的版本，新版本的审核状态以社区目录为准。这是桌面外观插件，不提供聊天或 AI 服务。
 
 社区目录条目：<https://community.obsidian.md/plugins/quiet-chat>
 
@@ -35,7 +35,7 @@ https://github.com/tarnish233/obsidian-quiet-chat
 | Name | Quiet Chat |
 | ID | quiet-chat |
 | Author | tarnish233 |
-| Version | 1.3.6 |
+| Version | 1.3.7 |
 | Minimum Obsidian version | 1.13.0 |
 | Desktop only | true |
 | License | MIT |
@@ -56,7 +56,9 @@ https://github.com/tarnish233/obsidian-quiet-chat
 
 1.3.5 修复了其中低风险的部分：`createElement`、`setDynamicTooltip()`、`display()` 刷新。
 
-1.3.6 将编辑面板的左右和底部间距统一为 **10px**，修复侧栏收起后左侧留白比底部窄的问题。发布后目录仍需重新扫描，可在 **Review branch** 选择 `1.3.6` 查看结果。
+1.3.6 将编辑面板的左右和底部间距统一为 **10px**，修复侧栏收起后左侧留白比底部窄的问题。
+
+1.3.7 统一实时预览中 Callout 的悬停外框和背景圆角，修复拐角露白。发布后目录仍需重新扫描，可在 **Review branch** 选择 `1.3.7` 查看结果。
 
 - **Error**：需要修正后发布新版本；存在错误时用户无法在 Obsidian 内安装。
 - **Warning / Recommendation**：不会阻止上架，可在后续版本处理。
@@ -106,7 +108,7 @@ Requires Obsidian 1.13.0 or newer on desktop. Works best with the Default theme;
 
 ## 5. 审核与发布
 
-1.3.4 此前已确认通过审核并开放安装。GitHub Release `1.3.6` 发布不代表该版本已完成社区审核；在管理页确认新版本已被识别并请求扫描，确认没有 **Error** 后按目录页面提示处理。
+1.3.4 此前已确认通过审核并开放安装。GitHub Release `1.3.7` 发布不代表该版本已完成社区审核；在管理页确认新版本已被识别并请求扫描，确认没有 **Error** 后按目录页面提示处理。
 
 GitHub 的 `community-plugins.json` 镜像可能比官网晚一些同步；如果 Obsidian 内暂时搜不到，通常是同步延迟，不代表审核失败。
 
@@ -114,8 +116,8 @@ GitHub 的 `community-plugins.json` 镜像可能比官网晚一些同步；如�
 
 - 公开 GitHub 仓库、根目录 `README.md`、`LICENSE`、`manifest.json` 已具备。
 - MIT 许可证可被 GitHub 识别。
-- GitHub Release `1.3.6` 对应 manifest 版本，并附带 `main.js`、`manifest.json`、`styles.css`。
-- `npm run check`：TypeScript 编译及 **11 项测试通过**，包含面板左右和底部共用同一间距变量的回归检查。
+- GitHub Release `1.3.7` 对应 manifest 版本，并附带 `main.js`、`manifest.json`、`styles.css`。
+- `npm run check`：TypeScript 编译及 **12 项测试通过**，包含 Callout 悬停外框和背景共用圆角变量的回归检查。
 - 1.3.4 发布前使用官方 `eslint-plugin-obsidianmd`，按其文档所述的社区扫描器规则严重度对 `src/` 做本地预检：**0 errors，7 warnings**。这不是社区网站的正式扫描，也不包含网站的构建重现验证。
 - 1.3.4 正式审核：Review **Satisfactory**，Health **Excellent**，4 项通过，15 条非阻断建议。
 - 已修复运行时创建 `<style>` 标签的问题：静态样式随 `styles.css` 分发，动态参数使用私有 CSS 变量，并在关闭外观或卸载时恢复原有内联值及优先级。

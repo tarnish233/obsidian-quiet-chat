@@ -200,6 +200,11 @@ button:focus-visible, .clickable-icon:focus-visible {
 .markdown-rendered img { border-radius: 10px; }
 .metadata-container { border-radius: 12px; }
 
+/* Match the Live Preview hover outline to the Callout it wraps. */
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:hover {
+  border-radius: var(--callout-radius);
+}
+
 @media (max-width: 700px) {
   body { --file-margins: 24px 20px; }
   .nav-files-container { padding-inline: 6px; }
