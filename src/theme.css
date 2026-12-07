@@ -204,6 +204,11 @@ button:focus-visible, .clickable-icon:focus-visible {
 .markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:hover {
   border-radius: var(--callout-radius);
 }
+/* Query results share the hover outline's bottom edge, below the header. */
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-lang-query:hover {
+  border-bottom-left-radius: var(--radius-m);
+  border-bottom-right-radius: var(--radius-m);
+}
 
 @media (max-width: 700px) {
   body { --file-margins: 24px 20px; }

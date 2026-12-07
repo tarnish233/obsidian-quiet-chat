@@ -116,6 +116,17 @@ test('Live Preview callout hover outlines match the callout radius',()=>{
  assert.equal(rule.nodes.find(n=>n.prop==='border-radius')?.value,'var(--callout-radius)');
 });
 
+test('Live Preview query hover outlines match only the result card bottom corners',()=>{
+ const postcss=require('postcss'),root=postcss.parse(fs.readFileSync('styles.css','utf8'));
+ const selector='body.quiet-chat .markdown-source-view.mod-cm6 .cm-embed-block.cm-lang-query:hover';
+ const rule=root.nodes.find(r=>r.type==='rule'&&r.selectors.includes(selector));
+ assert.ok(rule,selector);
+ assert.deepEqual(Object.fromEntries(rule.nodes.filter(n=>n.type==='decl').map(n=>[n.prop,n.value])),{
+  'border-bottom-left-radius':'var(--radius-m)',
+  'border-bottom-right-radius':'var(--radius-m)'
+ });
+});
+
 test('rounded panes keep equal side and bottom insets when sidebars collapse',()=>{
  const postcss=require('postcss'),root=postcss.parse(fs.readFileSync('styles.css','utf8'));
  let gap,pane,handle,print;
